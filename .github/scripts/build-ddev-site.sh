@@ -48,11 +48,13 @@ site_api() {
   printf '%s\n' "$ACCOUNT_PASSWORD" | python3 "${PACK_SITE}/appsmith-site.py" "$1" "$APP_URL"
 }
 
-# Wait until the site answers its health check (all its services up), from inside the web container.
+# Wait until the site answers its health check (all its services up) and its API answers who is signed in (its
+# database ready: the health check can pass a moment before), from inside the web container.
 wait_for_site() {
   local attempt
   for attempt in $(seq 1 180); do
-    if ddev exec "curl -fsS http://appsmith/api/v1/health" < /dev/null 2>/dev/null | grep -q '"success":true'; then
+    if ddev exec "curl -fsS http://appsmith/api/v1/health" < /dev/null 2>/dev/null | grep -q '"success":true' \
+      && ddev exec "curl -fsS -o /dev/null http://appsmith/api/v1/users/me" < /dev/null > /dev/null 2>&1; then
       return 0
     fi
     sleep 3

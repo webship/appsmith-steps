@@ -30,6 +30,7 @@ import json
 import os
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,7 +69,15 @@ class Site:
         for cookie in self.jar:
             if cookie.name == 'XSRF-TOKEN':
                 return cookie.value
-        self.opener.open(self.base + '/api/v1/users/me').read()
+        # The site may still be starting its database: a server error is tried again, for a minute.
+        for attempt in range(30):
+            try:
+                self.opener.open(self.base + '/api/v1/users/me').read()
+                break
+            except urllib.error.HTTPError as error:
+                if error.code < 500 or attempt == 29:
+                    raise
+                time.sleep(2)
         for cookie in self.jar:
             if cookie.name == 'XSRF-TOKEN':
                 return cookie.value
