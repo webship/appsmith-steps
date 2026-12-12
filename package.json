@@ -1,0 +1,67 @@
+{
+  "name": "@webship-js/appsmith-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for low-code app builders of the open-source Appsmith kind, a pack for webship-js (Playwright and Cucumber): signing in and its refusals, the sign-up form's refusals, workspaces and their apps, the roles of a workspace's members, the editor (adding widgets, setting their properties and events, pages, deploying), and a deployed app (fields, buttons, messages, selects, tables, dialogs and pages). What a scenario makes is removed at its end.",
+  "main": "tests/step-definitions/appsmith-helpers.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "README.md",
+    "LICENSE",
+    "assets/logo.svg"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js"
+  },
+  "keywords": [
+    "webship-js",
+    "appsmith",
+    "low-code",
+    "app-builder",
+    "internal-tools",
+    "widgets",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "gherkin",
+    "step-definitions",
+    "e2e-testing"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/appsmith-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/appsmith-steps/issues"
+  },
+  "homepage": "https://github.com/webship/appsmith-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
