@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/appsmith-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/appsmith-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/appsmith-steps) · [GitHub](https://github.com/webship/appsmith-steps) · [Issues](https://github.com/webship/appsmith-steps/issues) · [Changelog](https://github.com/webship/appsmith-steps/blob/2.0.x/CHANGELOG.md) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Appsmith, the open-source low-code builder of internal apps (Apache-2.0), with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what people do on the site and in the apps they build there:
@@ -156,6 +160,16 @@ npx cucumber-js tests/features/app.feature                     # one feature
 CUCUMBER_TAGS=@editor npx cucumber-js                          # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/appsmith-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-appsmith`](https://github.com/webship/workspace-appsmith) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-appsmith#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -242,6 +256,18 @@ when it fails.
 - The browser logs two messages that are not the app's fault, which `cucumber.js` leaves out: every page loads a
   bug-report script from outside the site, which logs "Permissions policy violation: unload is not allowed in this
   document", and the editor logs "There was an error setting the latest git branch" for an app with no git.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Appsmith (the build makes them with its own tools).
+
+| User | Role in Appsmith | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrator | Workspace, members, admin settings |
+| `developer` | Developer | Builds and deploys apps |
+| `viewer` | App Viewer | Uses deployed apps |
+
+Roles as Appsmith documents them: https://docs.appsmith.com/advanced-concepts/granular-access-control/reference/default-roles
 
 ## Test users
 
